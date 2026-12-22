@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
+  --color-lime: #d5ff2f;
+  --color-blue: #161cc4;
+  --color-ink: #222222;
+  --color-card: #2d2d2d;
+  --color-paper: #efede6;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-turn: spin 14s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+/* fokus chizig‘i: qorong‘i fonda lime, och fonda ko‘k */
+:root {
+  --focus: var(--color-lime);
+}
+.on-light {
+  --focus: var(--color-blue);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
